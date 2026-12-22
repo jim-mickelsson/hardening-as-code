@@ -1,0 +1,17 @@
+#  Verification: reads the combined sshd configuration (sshd_config + sshd_config.d/*). No changes
+
+- name: Verify Debian Baseline
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Read combined sshd configuration                      # sshd -T
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: sshd_config
+      changed_when: false
+      check_mode: false
+
+    - name: Root login over SSH is disabled                       # CIS 5.1.21, MCFFS 2026:11 4 kap. 13 §
+      ansible.builtin.assert:
+        that: "'permitrootlogin no' in sshd_config.stdout_lines"
+        fail_msg: PermitRootLogin is not 'no'
