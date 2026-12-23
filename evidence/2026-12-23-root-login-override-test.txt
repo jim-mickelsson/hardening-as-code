@@ -1,0 +1,43 @@
+Test on lab-baseline-01, 2026-12-23
+Setup: /etc/ssh/sshd_config.d/99-test.conf with PermitRootLogin yes, SSH not reloaded
+lab-baseline-01 | CHANGED => {
+    "changed": true,
+    "checksum": "dea2146ba37c913b8fc3cb887708399780bf645c",
+    "dest": "/etc/ssh/sshd_config.d/99-test.conf",
+    "gid": 0,
+    "group": "root",
+    "md5sum": "88c1340795a23609989a6fea0d80d99f",
+    "mode": "0600",
+    "owner": "root",
+    "size": 19,
+    "src": "/home/ansible/.ansible/tmp/ansible-tmp-1798028723.8943155-811233-147084648987878/.source.conf",
+    "state": "file",
+    "uid": 0
+}
+--- sshd -T
+permitrootlogin no
+--- ansible/verify.yml
+
+PLAY [Verify Debian Baseline] **************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-baseline-01]
+
+TASK [Read combined sshd configuration] ****************************************
+ok: [lab-baseline-01]
+
+TASK [Root login over SSH is disabled] *****************************************
+ok: [lab-baseline-01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+lab-baseline-01            : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+--- Removing the test file
+lab-baseline-01 | CHANGED => {
+    "changed": true,
+    "path": "/etc/ssh/sshd_config.d/99-test.conf",
+    "state": "absent"
+}
