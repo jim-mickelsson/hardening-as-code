@@ -1,0 +1,23 @@
+Test on lab-baseline-01, 2026-12-23. Temporary root key, lab addresses masked.
+--- With /etc/ssh/sshd_config.d/00-a-test.conf (PermitRootLogin yes), SSH reloaded
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The '-o' argument is deprecated. This feature will be removed from ansible-core version 2.23. Use callback configuration to enable the oneline callback instead.
+[DEPRECATION WARNING]: The oneline callback plugin is deprecated. This feature will be removed from ansible-core version 2.23.
+lab-baseline-01 | CHANGED => {"changed": true,"checksum": "dea2146ba37c913b8fc3cb887708399780bf645c","dest": "/etc/ssh/sshd_config.d/00-a-test.conf","gid": 0,"group": "root","md5sum": "88c1340795a23609989a6fea0d80d99f","mode": "0600","owner": "root","size": 19,"src": "/home/ansible/.ansible/tmp/ansible-tmp-1798029223.3192132-813062-175716000936269/.source.conf","state": "file","uid": 0}
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The '-o' argument is deprecated. This feature will be removed from ansible-core version 2.23. Use callback configuration to enable the oneline callback instead.
+[DEPRECATION WARNING]: The oneline callback plugin is deprecated. This feature will be removed from ansible-core version 2.23.
+lab-baseline-01 | CHANGED => {"changed": true,"name": "ssh",
+login as root:
+root
+--- Test file removed, SSH reloaded
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The '-o' argument is deprecated. This feature will be removed from ansible-core version 2.23. Use callback configuration to enable the oneline callback instead.
+[DEPRECATION WARNING]: The oneline callback plugin is deprecated. This feature will be removed from ansible-core version 2.23.
+lab-baseline-01 | CHANGED => {"changed": true,"path": "/etc/ssh/sshd_config.d/00-a-test.conf","state": "absent"}
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The '-o' argument is deprecated. This feature will be removed from ansible-core version 2.23. Use callback configuration to enable the oneline callback instead.
+[DEPRECATION WARNING]: The oneline callback plugin is deprecated. This feature will be removed from ansible-core version 2.23.
+lab-baseline-01 | CHANGED => {"changed": true,"name": "ssh",
+login as root:
+root@[lab-ip]: Permission denied (publickey).
