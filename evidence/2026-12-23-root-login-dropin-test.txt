@@ -1,0 +1,64 @@
+Test on lab-baseline-01, 2026-12-23
+Setup: /etc/ssh/sshd_config.d/00-test.conf with PermitRootLogin yes, SSH not reloaded
+--- sshd -T
+permitrootlogin yes
+--- OpenSCAP, rule sshd_disable_root_login, ssg-debian 0.1.82
+WARNING: Datastream component 'scap_org.open-scap_cref_security-oval-oval-definitions-trixie.xml.bz2' points out to the remote 'https://www.debian.org/security/oval/oval-definitions-trixie.xml.bz2'. Use '--fetch-remote-resources' option to download it.
+WARNING: Skipping 'https://www.debian.org/security/oval/oval-definitions-trixie.xml.bz2' file which is referenced from datastream
+WARNING: Skipping ./security-oval-oval-definitions-trixie.xml.bz2 file which is referenced from XCCDF content
+--- Starting Evaluation ---
+
+Title	Disable SSH Root Login
+Rule	xccdf_org.ssgproject.content_rule_sshd_disable_root_login
+OpenSCAP Error: Unable to open file: '/usr/share/openscap/cpe/openscap-cpe-dict.xml' [./src/source/oscap_source.c:298]
+Failed to add default CPE to newly created CPE Session. [./src/CPE/cpe_session.c:58]
+Result	pass
+
+--- ansible/verify.yml
+
+PLAY [Verify Debian Baseline] **************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-baseline-01]
+
+TASK [Read combined sshd configuration] ****************************************
+ok: [lab-baseline-01]
+
+TASK [Root login over SSH is disabled] *****************************************
+[ERROR]: Task failed: Action failed: PermitRootLogin is not 'no'
+Origin: /home/lab/data/hardening-as-code/ansible/verify.yml:14:7
+
+12       check_mode: false
+13
+14     - name: Root login over SSH is disabled                       # CIS 5.1.21, MCFFS 2026:11 4 kap. 13 §
+         ^ column 7
+
+fatal: [lab-baseline-01]: FAILED! => {
+    "assertion": "'permitrootlogin no' in sshd_config.stdout_lines",
+    "changed": false,
+    "evaluated_to": false,
+    "msg": "PermitRootLogin is not 'no'"
+}
+
+PLAY RECAP *********************************************************************
+lab-baseline-01            : ok=2    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+--- ansible/verify.yml after removing the test file
+
+PLAY [Verify Debian Baseline] **************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-baseline-01]
+
+TASK [Read combined sshd configuration] ****************************************
+ok: [lab-baseline-01]
+
+TASK [Root login over SSH is disabled] *****************************************
+ok: [lab-baseline-01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+lab-baseline-01            : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
