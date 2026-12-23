@@ -11,7 +11,7 @@
       changed_when: false
       check_mode: false
 
-    - name: Root login over SSH is disabled                       # CIS 5.1.21, MCFFS 2026:11 4 kap. 13 §
+    - name: Root login over SSH is disabled                       # CIS 5.1.22 (v1.1.0)
       ansible.builtin.assert:
         that: "'permitrootlogin no' in sshd_config.stdout_lines"
         fail_msg: PermitRootLogin is not 'no'

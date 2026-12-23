@@ -19,7 +19,7 @@
         state: started
         enabled: true
 
-    - name: Disable SSH root login
+    - name: Disable SSH root login                                # CIS 5.1.22 (v1.1.0)
       ansible.builtin.lineinfile:
         path: /etc/ssh/sshd_config
         regexp: '^\s*#?\s*PermitRootLogin\s'
