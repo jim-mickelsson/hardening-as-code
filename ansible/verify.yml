@@ -1,4 +1,4 @@
-#  Verification: reads the combined sshd configuration (sshd_config + sshd_config.d/*). No changes
+# Verification: reads the combined sshd configuration (sshd_config + sshd_config.d/*.conf). Changes nothing.
 
 - name: Verify Debian Baseline
   hosts: all
